@@ -1,0 +1,33 @@
+name: 发布游戏作品集
+
+on:
+  push:
+    branches: [main, bb-spec/2026-12-25.arcade]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    uses: ./.github/workflows/check.yml
+
+  deploy:
+    # 工作分支仅在首次创建时发布，日常更新从 main 发布。
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'push' && github.event.created && github.ref == 'refs/heads/bb-spec/2026-12-25.arcade')
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: 部署到 GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

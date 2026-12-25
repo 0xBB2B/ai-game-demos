@@ -1,0 +1,49 @@
+[
+  {
+    "id": "voxel-raid",
+    "title": "方块突围",
+    "english": "Voxel Raid",
+    "date": "2026-12-16",
+    "genre": "搜打撤",
+    "players": "1–4 人",
+    "play": "https://0xbb.me/voxel-raid/",
+    "source": "https://github.com/0xBB2B/voxel-raid",
+    "cover": "voxel-hill.webp",
+    "shot": "voxel-play.webp",
+    "intro": "深入松岭哨站，搜物资、躲哨兵。一个人潜入，或和队友一起带着战利品撤离。",
+    "tip": "按 M 找到物资箱，靠近后按 F 搜索。把贵重品放进安全箱，沿绿色虚线前往东侧接驳站，在撤离圈里守住 5 秒。",
+    "note": "怎么让单人潜入和四人组队都保持紧张感？出发时按小队人数提高哨兵的生命值。有人提前撤离，留在场上的队友仍要面对出发时的难度。"
+  },
+  {
+    "id": "tideline",
+    "title": "潮汐防线",
+    "english": "Tideline",
+    "date": "2026-12-21",
+    "genre": "策略塔防",
+    "players": "单人",
+    "play": "https://0xbb.me/tideline/",
+    "source": "https://github.com/0xBB2B/tideline",
+    "cover": "tideline-harbor.webp",
+    "banner": "tideline-sunset.webp",
+    "shot": "tideline-play.webp",
+    "intro": "在白潮港招募 18 名队员，安排高台火力与地面防线，用一轮舰炮拦住涌上栈桥的敌人。",
+    "tip": "进入「作战行动」的 1-1 关，把岚风放在路上，再把凛汐放到上方高台。让两人朝左，点「开始迎敌」。",
+    "note": "棋盘上的一个格子，既要解释谁能站上去，也得让人看懂能打到哪里。布阵时先停下战斗，选格子、看射程、定朝向，给玩家留出观察的时间。"
+  },
+  {
+    "id": "dusk-bell-garden",
+    "title": "暮钟花庭",
+    "english": "Dusk Bell Garden",
+    "date": "2026-12-25",
+    "genre": "动作解谜",
+    "players": "单人",
+    "play": "https://0xbb.me/dusk-bell-garden/",
+    "source": "https://github.com/0xBB2B/dusk-bell-garden",
+    "cover": "garden-dawn.png",
+    "banner": "garden-night.png",
+    "shot": "garden-play.png",
+    "intro": "按下怀表，让时间停住六秒。穿过弹幕，布下飞刀，让钟楼的两枚铜铃同时响起。",
+    "tip": "用 WASD 移动，鼠标左键投刀，右键滑铲。按空格停时，换方向连投，再按一次空格让飞刀齐发。触屏和手柄也能玩。",
+    "note": "飞刀的方向留给玩家决定。平时三把刀略微散开，停时则一把一把瞄准。到了钟楼，同一套操作就能让两枚铜铃一起响起来。"
+  }
+]

@@ -1,0 +1,308 @@
+* { box-sizing: border-box }
+:root {
+  color-scheme: dark;
+  --bg: #0d0e12;
+  --panel: #191b21;
+  --line: #2a2c34;
+  --muted: #a4a8b4;
+  --mint: #baff61;
+  --ink: #11160c;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  color: #f6f7fa;
+  background: var(--bg);
+}
+body, h1, h2, h3, p { margin: 0 }
+body { min-height: 100svh; display: flex; flex-direction: column }
+main { flex: 1 }
+a { color: inherit; text-decoration: none }
+button, select { font: inherit; color: inherit; cursor: pointer; background: transparent; border: 0; padding: 0 }
+button, a, select { -webkit-tap-highlight-color: transparent; touch-action: manipulation }
+img { display: block; max-width: 100% }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 4px; border-radius: 5px }
+::selection { background: var(--mint); color: var(--ink) }
+[hidden], html:not(.enhanced) .interactive { display: none !important }
+.sr-only, .skip:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.skip:focus { position: fixed; z-index: 8; top: 8px; left: 8px; background: var(--mint); color: var(--ink); padding: 8px 15px }
+.symbols { position: absolute; pointer-events: none }
+.icon { width: 20px; height: 20px; flex: none; display: inline-block; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; vertical-align: middle }
+.wrap { width: min(1240px, 88%); margin-inline: auto }
+.bar { border-bottom: 1px solid #ffffff12 }
+.bar-inner, .brand, .repo, nav, .shelf, .tools, .view, .select, .meta, .meta span, .source, .actions, .btn, .eyebrow, .slide-controls, .markers, .steppers, footer, footer span { display: flex; align-items: center }
+.bar-inner { min-height: 76px; gap: clamp(28px, 5.8vw, 88px) }
+.brand { font: 900 25px/1 Arial, sans-serif; letter-spacing: -1.1px; white-space: nowrap }
+.brand img { margin-right: 12px; width: 36px }
+.brand span { margin-left: 6px; font-style: italic; color: var(--mint) }
+nav { align-self: stretch; gap: 36px }
+nav a { display: flex; align-items: center; position: relative; height: 100%; color: var(--muted); font-weight: 550; font-size: 15px }
+nav [aria-current] { color: var(--mint); font-weight: 700 }
+nav [aria-current]::after { content: ""; position: absolute; bottom: -1px; inset-inline: 0; height: 3px; background: currentColor; border-radius: 2px 2px 0 0 }
+.repo { margin-left: auto; gap: 9px; padding: 8px 14px; font: 600 14px/20px Arial, sans-serif; border: 1px solid #363840; background: #181a20; border-radius: 10px }
+.repo .icon:first-child { width: 18px; height: 18px }
+.repo .icon:last-child, .source .icon:last-child { width: 15px; height: 15px; color: #aaaeb8 }
+#home, #library, .route { scroll-margin-top: 100px }
+.feature {
+  --x: clamp(38px, 4.6vw, 70px);
+  --round: 21px;
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--round);
+  margin-top: 30px;
+  background: #111326;
+  box-shadow: 0 18px 48px #0002;
+  touch-action: pan-y pinch-zoom;
+}
+.feature::after, .card::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px #ffffff17;
+}
+.slides { display: grid; grid-template-columns: minmax(0, 1fr) }
+[data-slide][inert] { visibility: hidden }
+[data-slide][inert] .keyart { display: none }
+[data-slide] { grid-area: 1 / 1; min-height: clamp(393px, 31.8vw, 460px); position: relative; isolation: isolate; display: flex; align-items: center; padding: 46px var(--x) 82px }
+.keyart { position: absolute; inset: 0 0 0 auto; width: 81%; height: 100%; object-fit: cover; object-position: 62% 19%; z-index: -2; user-select: none; pointer-events: none }
+[data-slide]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, #101426 0%, #101426 19%, rgba(16,20,38,.91) 27%, rgba(16,20,38,.51) 43%, rgba(16,20,38,0) 67%),
+              linear-gradient(0deg, rgba(9,9,19,.52), transparent 32%);
+}
+.intro { overflow-wrap: anywhere; max-width: min(46%, 440px); text-wrap: pretty }
+.eyebrow { width: max-content; gap: 8px; color: var(--mint); font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase }
+.eyebrow .icon { width: 18px; height: 18px }
+.intro h2 { font-size: clamp(54px, 4.8vw, 73px); line-height: 1.23; font-weight: 900; letter-spacing: .045em; text-shadow: 0 3px 14px #07091944; margin: 15px 0 0; overflow-wrap: anywhere }
+.english { text-transform: uppercase; font: 650 13px/1.5 var(--mono); color: #bcc1db; letter-spacing: .24em; margin: 5px 0 0 3px }
+.description { margin: 19px 0 0; max-width: 24em; font-size: 16px; line-height: 1.8; color: #d9dce8; text-shadow: 1px 1px 6px #101426 }
+.actions { gap: 12px; margin-top: 26px }
+.btn { display: inline-flex; justify-content: center; gap: 9px; font-size: 15px; font-weight: 680; padding: 0 23px; min-height: 47px; border-radius: 10px; white-space: nowrap; transition: background .18s, transform .18s }
+.primary { background: var(--mint); color: var(--ink) }
+.primary .icon { stroke-width: 2.1 }
+.secondary { border: 1px solid #ffffff42; background: #ffffff0e }
+.slide-controls { position: absolute; bottom: 25px; inset-inline: var(--x) 30px; justify-content: space-between; gap: 18px; pointer-events: none }
+.markers, .steppers { pointer-events: auto }
+.markers { position: relative; gap: 0; overflow-x: auto; scrollbar-width: none }
+.markers button { flex: none; padding: 16px 4px; min-width: 24px }
+.markers button:focus-visible { outline-offset: -3px }
+.markers button::before { margin-inline: auto; display: block; content: ""; background: #ffffff5c; border-radius: 50px; width: 8px; height: 6px; transition: width .2s }
+.markers button[aria-pressed="true"]::before { background: var(--mint); width: 31px }
+.steppers { gap: 10px }
+.steppers button, .quick, .close, .capture span, .share {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #ffffff40;
+  background: #10121da8;
+  border-radius: 50%;
+  transition: color .15s, background .15s;
+}
+.steppers .icon { stroke-width: 2.3px }
+.shelf { justify-content: space-between; gap: 14px; margin: 37px 0 20px }
+.shelf h2 { display: flex; align-items: center; gap: 13px; font-size: 26px; line-height: 1.35; letter-spacing: .02em; font-weight: 760 }
+#count { font: 600 14px/1.5 var(--mono); letter-spacing: -.04em; padding: 2px 8px 1px; background: #23252c; color: #c2c5ce; border-radius: 6px }
+.tools { gap: 17px; color: #ced1db }
+.select { position: relative; font-size: 14px; gap: 9px; border-radius: 8px }
+.select .icon { position: absolute; pointer-events: none; width: 17px; height: 17px }
+.select .icon:last-child { right: 2px; width: 15px }
+select { appearance: none; padding: 7px 25px; border-radius: 7px }
+select option { background: #1d1f26; color: white }
+.view { padding: 3px; border-radius: 9px; border: 1px solid var(--line); background: #16171d }
+.view button { display: grid; place-items: center; width: 35px; height: 30px; color: #878b97; border-radius: 6px }
+.view .icon { width: 18px; height: 18px }
+.view [aria-pressed="true"] { color: var(--mint); background: #2c3034 }
+#games { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 25px }
+.card { position: relative; background: var(--panel); border-radius: 15px; transition: transform .22s, background .22s }
+.card-link { display: block; height: 100%; overflow: hidden; border-radius: inherit }
+.cover { overflow: hidden; aspect-ratio: 16/9; background: #242b3c }
+.cover img, .snapshot img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s cubic-bezier(.25,.85,.5,1) }
+.card-info { padding: 18px 74px 19px 21px }
+.card-info h3, .entry h2, .detail h2 { font-size: 21px; line-height: 1.4; letter-spacing: .025em; font-weight: 730; overflow-wrap: anywhere }
+.meta { flex-wrap: wrap; gap: 4px 14px; color: #b2b6c2; font-size: 13px; margin-top: 7px; font-weight: 480 }
+.meta span { gap: 5px }
+.meta .icon { width: 16px; height: 16px; color: #a2a9b7 }
+.card-info p { display: none }
+.quick { position: absolute; right: 20px; bottom: 26px; color: #f4f6fa; background: #ffffff08; border-color: #ffffff24 }
+.quick .icon { width: 18px; height: 18px }
+#games.list { grid-template-columns: 1fr; gap: 15px }
+.list .card-link { display: flex; align-items: center }
+.list .cover { width: 216px; flex: none; align-self: stretch }
+.list .quick { bottom: 50%; margin-bottom: -20px }
+.list .card-info { padding-block: 15px }
+.list .card-info p { display: block; color: #c5c8d2; font-size: 14px; margin-top: 8px }
+footer { font-size: 13px; color: #9499a8; margin-top: 56px; padding-block: 26px 36px; border-top: 1px solid var(--line); justify-content: space-between }
+footer span { gap: 9px; font: 650 14px Arial,sans-serif }
+footer img { filter: grayscale(1); opacity: .58 }
+.route { max-width: 1040px; margin: 60px auto }
+.route h1 { margin: 12px 0 15px; font-size: clamp(32px, 4.4vw, 54px); letter-spacing: .02em; outline: none }
+.subhead, .entry p, #about p:not(.eyebrow), .detail-copy p { color: #bec2ce; line-height: 1.85 }
+.subhead { margin-bottom: 38px }
+.entry { display: grid; grid-template-columns: 112px auto 270px; align-items: center; gap: 24px; padding-block: 34px; border-top: 1px solid var(--line) }
+.entry time { align-self: start; padding-top: 7px; color: var(--mint); font: 14px var(--mono) }
+.entry h2 .icon { margin-left: 8px; width: 17px; color: #aaaebb }
+.entry p { margin: 12px 0 18px; font-size: 15px; max-width: 34em }
+.source { display: inline-flex; gap: 8px; font-weight: 600; font-size: 14px; color: #d9dce6; white-space: nowrap }
+.source .icon:first-child { width: 17px }
+.snapshot { display: block; aspect-ratio: 16/9; border-radius: 13px; overflow: hidden }
+#about { max-width: 720px }
+#about p { margin-bottom: 14px }
+#about p a { color: var(--mint) }
+#about .primary { margin-top: 20px }
+.detail { position: relative }
+#archive .detail:not(:target), .enhanced #archive { display: none }
+body:has(dialog[open]) { overflow: hidden }
+dialog { padding: 0; background: var(--panel); border: 1px solid #363944; color: inherit; border-radius: 18px; width: min(720px, 92vw); max-height: 92svh; overscroll-behavior: contain; scrollbar-width: thin }
+dialog::backdrop { background: #05060bda; backdrop-filter: blur(7px) }
+.close { position: absolute; z-index: 1; top: 15px; right: 15px; background: #101219e6 }
+.capture { position: relative; display: block; background: #0d0e12 }
+.capture img { width: 100%; object-fit: contain; max-height: 50svh }
+.capture span { position: absolute; bottom: 14px; right: 15px; width: 32px; height: 32px }
+.detail-copy { padding: 23px 30px 29px }
+.detail-copy h2 { font-size: 30px }
+.detail-copy h3 { margin: 20px 0 3px; font-size: 16px }
+.detail-copy p { font-size: 15px }
+.detail-copy .actions { gap: 24px }
+.share { margin-left: auto; border-color: #424550 }
+output:not(:empty) { display: block; margin-top: 10px; color: var(--mint); overflow-wrap: anywhere; font-size: 14px; user-select: all }
+@media (hover:hover) {
+  nav a:hover, .source:hover, .entry h2 a:hover, .select:hover, .view button:hover, footer a:hover { color: var(--mint) }
+  .card:hover { background: #20222a; transform: translateY(-4px) }
+  .card:hover::after { box-shadow: inset 0 0 0 1px #ffffff35 }
+  .card-link:hover img, .snapshot:hover img { transform: scale(1.04) }
+  .quick:hover, .steppers button:hover, .share:hover, .close:hover { background: var(--mint); color: var(--ink) }
+  .primary:hover { background: #cdff8d; transform: translateY(-2px) }
+  .secondary:hover, .repo:hover { background: #ffffff22 }
+  .markers button:hover::before { background: #fff }
+}
+@media (prefers-reduced-motion:no-preference) {
+  [data-slide]:not([inert]) .intro, dialog[open], .route:not([hidden]) { animation: arrive .28s ease-out }
+  [data-slide]:not([inert]) .keyart { animation: reveal .45s ease-out }
+}
+@keyframes arrive { from { opacity: .3; transform: translateY(6px) } }
+@keyframes reveal { from { opacity: .45; transform: scale(1.02) } }
+@media (prefers-reduced-motion:reduce) {
+  *, *::before, *::after { transition: none !important }
+}
+@media (min-width:1101px) and (max-height:840px) {
+  .bar-inner { min-height: 66px }
+  .feature { margin-top: 24px }
+  [data-slide] { min-height: 374px; padding-block: 34px 72px }
+  .intro h2 { font-size: 58px; margin-top: 10px }
+  .description { margin-top: 14px }
+  .intro .actions { margin-top: 21px }
+  .slide-controls { bottom: 18px }
+  .shelf { margin: 28px 0 17px }
+}
+@media (max-width:1100px) {
+  .wrap { width: 92% }
+  .bar-inner { gap: 42px; min-height: 69px }
+  [data-slide] { min-height: 386px; padding-top: 40px }
+  .intro { max-width: 48% }
+  .description { font-size: 15px; max-width: 22em }
+  #games { gap: 18px }
+  .card-info { padding: 15px 58px 16px 17px }
+  .quick { width: 36px; height: 36px; bottom: 24px; right: 15px }
+  .entry { grid-template-columns: 100px auto 240px; gap: 18px }
+}
+@media (max-width:830px) {
+  .brand { font-size: 21px }
+  .brand img { width: 31px; margin-right: 9px }
+  .bar-inner { gap: 32px }
+  nav { gap: 24px }
+  nav a { font-size: 14px }
+  .feature { --x: 32px; margin-top: 22px }
+  .intro { max-width: 52% }
+  .intro h2 { font-size: 46px }
+  .btn { min-height: 44px; font-size: 14px; padding-inline: 18px }
+  .shelf { margin: 27px 0 16px }
+  #games { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .entry { grid-template-columns: auto 32%; gap: 10px 20px }
+  .entry time { grid-column: 1; padding: 0 }
+  .entry > div { grid-column: 1 }
+  .entry .snapshot { grid-column: 2; grid-row: 1 / span 2 }
+  .list .cover { width: 175px }
+  .list .card-info p { display: none }
+}
+@media (max-width:680px) {
+  .wrap { width: calc(100% - 32px) }
+  .bar-inner { flex-wrap: wrap; gap: 1px; padding-top: 13px }
+  .brand { font-size: 22px }
+  .repo { padding: 6px 10px; font-size: 13px; gap: 7px; border-radius: 8px }
+  nav { order: 1; width: 100%; height: 47px; gap: 29px }
+  .feature { --round: 16px; --x: 23px; margin-top: 17px }
+  [data-slide] { display: block; min-height: 0; padding: clamp(185px, 51vw, 265px) var(--x) 73px }
+  .keyart { object-position: 69% 18%; inset: 0 0 auto; height: clamp(248px, 68vw, 355px); width: 100% }
+  [data-slide]::before { background: linear-gradient(0deg,#101426 2%, rgba(16,20,38,.68) 20%, transparent 49%); bottom: auto; height: clamp(250px, 68vw, 357px) }
+  [data-slide] { background: #101426 }
+  .intro { max-width: none }
+  .eyebrow { font-size: 12px; gap: 6px }
+  .eyebrow .icon { width: 15px; height: 15px }
+  .intro .eyebrow { position: absolute; top: 16px; left: 16px; padding: 5px 10px; background: #0f1128d6; border-radius: 6px }
+  .intro h2 { margin-top: 0; font-size: 39px }
+  .english { margin-top: 3px; margin-left: 1px; font-size: 11px; letter-spacing: .2em }
+  .description { font-size: 14px; margin-top: 13px; max-width: 31em; line-height: 1.7 }
+  .actions { margin-top: 20px; gap: 10px }
+  .intro .actions { max-width: 360px }
+  .intro .btn { flex: 1; padding: 0 8px }
+  .slide-controls { bottom: 14px; right: 20px }
+  .steppers button { width: 36px; height: 36px }
+  .shelf { margin: 25px 0 14px }
+  .shelf h2 { font-size: 22px; gap: 9px }
+  #count { font-size: 12px; padding: 2px 6px }
+  .tools { gap: 10px }
+  .view button { width: 32px }
+  .select { font-size: 13px }
+  select { padding-inline: 21px }
+  #games { gap: 16px }
+  .card-info h3 { font-size: 19px }
+  .card-info { padding: 13px 49px 15px 14px }
+  .meta { font-size: 12px; gap: 4px 10px; margin-top: 4px }
+  .meta span { gap: 4px }
+  .quick { bottom: 20px; right: 12px; width: 34px; height: 34px }
+  .list .cover { width: 30% }
+  .list .card-info { padding-left: 12px }
+  .list .quick { margin-bottom: -17px }
+  .route { margin-block: 36px }
+  .entry { display: flex; flex-direction: column; align-items: stretch; padding-block: 24px }
+  .entry .snapshot { margin-top: 8px }
+  .entry p, #about p:not(.eyebrow) { font-size: 14px }
+  .subhead { font-size: 15px; margin-bottom: 24px }
+  .detail-copy { padding: 20px }
+  .detail-copy h2 { font-size: 25px }
+  .detail-copy h3 { margin-top: 14px }
+  .detail-copy p { font-size: 14px }
+  .detail-copy .actions { gap: 14px; flex-wrap: wrap }
+  .source { font-size: 13px; gap: 5px }
+  .share { width: 34px; height: 34px }
+  footer { margin-top: 36px; padding-block: 22px 28px }
+}
+@media (max-width:540px) {
+  #games { grid-template-columns: 1fr }
+  .card-info { padding: 15px 62px 16px 18px }
+  .card-info h3 { font-size: 20px }
+  .quick { right: 17px; width: 39px; height: 39px }
+  .list .quick { right: 11px; width: 33px; height: 33px }
+  .list .card-info { padding-right: 44px }
+  .list .card-info h3 { font-size: 17px }
+  .list .meta .icon { display: none }
+  .list .meta span + span { border-left: 1px solid #464956; padding-left: 9px }
+}
+@media (max-width:365px) {
+  .wrap { width: calc(100% - 24px) }
+  .brand { font-size: 19px }
+  .bar-inner { min-height: 68px }
+  .feature { --x: 17px }
+  .intro h2 { font-size: 34px }
+  .tools { gap: 7px }
+  .select .icon:first-child { display: none }
+  select { padding-left: 2px }
+  .btn { padding-inline: 10px }
+  .detail-copy .actions { gap: 9px }
+  .source .icon:last-child { display: none }
+}
